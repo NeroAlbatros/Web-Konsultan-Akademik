@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JokiTugas.id - Jasa Pengerjaan Tugas & Skripsi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg-dark: #070f21;
+        --bg-card: #0d1b3e;
+        --bg-card-hover: #132654;
+        --primary: #2563eb;
+        --primary-hover: #1d4ed8;
+        --text-main: #ffffff;
+        --text-muted: #94a3b8;
+        --accent-blue: #38bdf8;
+        --success: #10b981;
+        --gradient-hero: radial-gradient(
+          circle at 80% 20%,
+          #1e3a8a 0%,
+          #070f21 50%
+        );
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* Container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Navbar */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(7, 15, 33, 0.85);
+        backdrop-filter: blur(12px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text-main);
+        text-decoration: none;
+      }
+
+      .logo span.badge-jt {
+        background-color: var(--primary);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 800;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--text-main);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 28px;
+        border-radius: 50px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background-color: var(--primary);
+        color: var(--text-main);
+        border: none;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--primary-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .btn-outline:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+      }
+
+      /* Sections General */
+      section {
+        padding: 100px 0;
+      }
+
+      .section-tagline {
+        color: var(--accent-blue);
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-align: center;
+        margin-bottom: 12px;
+        display: block;
+      }
+
+      .section-title {
+        font-size: 36px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title span {
+        color: var(--accent-blue);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: var(--gradient-hero);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 140px;
+        padding-bottom: 80px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .tag-promo {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background-color: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 6px 16px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #cbd5e1;
+        margin-bottom: 24px;
+      }
+
+      .tag-promo i {
+        color: #f59e0b;
+      }
+
+      .hero-title {
+        font-size: 54px;
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 24px;
+      }
+
+      .hero-title span {
+        color: var(--accent-blue);
+      }
+
+      .hero-desc {
+        font-size: 18px;
+        color: var(--text-muted);
+        margin-bottom: 40px;
+        max-width: 540px;
+      }
+
+      .hero-action-btns {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 48px;
+      }
+
+      .hero-badges {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .badge-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: #cbd5e1;
+      }
+
+      .badge-item i {
+        color: var(--success);
+      }
+
+      /* Hero Card Right */
+      .hero-card {
+        background-color: rgba(13, 27, 62, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        padding: 40px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-card-icon {
+        width: 70px;
+        height: 70px;
+        background-color: rgba(37, 99, 235, 0.2);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+      }
+
+      .hero-card-icon i {
+        font-size: 30px;
+        color: var(--accent-blue);
+      }
+
+      .hero-card-stat {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+
+      .hero-card-label {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 24px;
+      }
+
+      .avatar-group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .avatar-item {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid var(--bg-card);
+        margin-left: -8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .avatar-item:first-child {
+        margin-left: 0;
+      }
+      .avatar-1 {
+        background-color: #ffedd5;
+        color: #ea580c;
+      }
+      .avatar-2 {
+        background-color: #dcfce7;
+        color: #16a34a;
+      }
+      .avatar-3 {
+        background-color: #fae8ff;
+        color: #c026d3;
+      }
+      .avatar-4 {
+        background-color: #e0f2fe;
+        color: #0284c7;
+      }
+      .avatar-plus {
+        background-color: #334155;
+        color: white;
+        font-size: 12px;
+      }
+
+      /* Layanan Section */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .service-card {
+        background-color: var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.3s ease;
+      }
+
+      .service-card:hover {
+        background-color: var(--bg-card-hover);
+        transform: translateY(-5px);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .service-icon {
+        width: 50px;
+        height: 50px;
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+      }
+
+      .service-icon i {
+        font-size: 20px;
+        color: var(--accent-blue);
+      }
+
+      .service-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .service-card p {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Keunggulan Section */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .feature-card {
+        background-color: var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        padding: 32px;
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        transition: all 0.3s ease;
+      }
+
+      .feature-card:hover {
+        background-color: var(--bg-card-hover);
+      }
+
+      .feature-icon {
+        width: 54px;
+        height: 54px;
+        background-color: rgba(37, 99, 235, 0.1);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .feature-icon i {
+        font-size: 22px;
+        color: var(--accent-blue);
+      }
+
+      .feature-info h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .feature-info p {
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      /* Harga Section */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        align-items: center;
+      }
+
+      .pricing-card {
+        background-color: var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 24px;
+        padding: 40px 32px;
+        text-align: center;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .pricing-card.popular {
+        background-color: #0b1635;
+        border: 2px solid var(--primary);
+        box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
+        padding: 50px 32px;
+      }
+
+      .popular-badge {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: var(--primary);
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 16px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .pricing-card h3 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+
+      .pricing-card .price {
+        font-size: 42px;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 4px;
+      }
+
+      .pricing-card .period {
+        font-size: 14px;
+        color: var(--accent-blue);
+        display: block;
+        margin-bottom: 32px;
+      }
+
+      .pricing-features {
+        list-style: none;
+        text-align: left;
+        margin-bottom: 40px;
+      }
+
+      .pricing-features li {
+        font-size: 14px;
+        color: #cbd5e1;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .pricing-features li i {
+        color: var(--success);
+        font-size: 14px;
+      }
+
+      .pricing-card .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* FAQ Section */
+      .faq-max-width {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .accordion-item {
+        background-color: var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 14px;
+        margin-bottom: 16px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .accordion-header {
+        width: 100%;
+        padding: 22px 28px;
+        background: transparent;
+        border: none;
+        color: var(--text-main);
+        font-size: 16px;
+        font-weight: 600;
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .accordion-header i {
+        font-size: 16px;
+        color: var(--accent-blue);
+        transition: transform 0.3s ease;
+      }
+
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.3s ease,
+          padding 0.3s ease;
+        padding: 0 28px;
+        color: var(--text-muted);
+        font-size: 14.5px;
+        border-top: 1px solid transparent;
+      }
+
+      .accordion-item.active {
+        border-color: rgba(37, 99, 235, 0.2);
+        background-color: var(--bg-card-hover);
+      }
+
+      .accordion-item.active .accordion-header i {
+        transform: rotate(180deg);
+      }
+
+      .accordion-item.active .accordion-content {
+        padding-bottom: 24px;
+        border-top-color: rgba(255, 255, 255, 0.05);
+      }
+
+      /* Responsive Layout */
+      @media (max-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+          text-align: center;
+        }
+        .hero-title {
+          font-size: 44px;
+        }
+        .hero-desc {
+          margin: 0 auto 40px;
+        }
+        .hero-action-btns {
+          justify-content: center;
+        }
+        .hero-badges {
+          justify-content: center;
+        }
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr;
+          max-width: 450px;
+          margin: 0 auto;
+          gap: 40px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .section-title {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container navbar">
+        <a href="#" class="logo">
+          <span class="badge-jt">JT</span> JokiTugas.id
+        </a>
+        <ul class="nav-links">
+          <li><a href="#layanan">Layanan</a></li>
+          <li><a href="#keunggulan">Keunggulan</a></li>
+          <li><a href="#harga">Harga</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a
+          href="https://wa.me/6281234567890"
+          target="_blank"
+          class="btn btn-primary"
+          >Hubungi Kami</a
+        >
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="tag-promo">
+            <i class="fa-solid fa-bolt"></i> Terpercaya & Profesional
+          </div>
+          <h1 class="hero-title">
+            Jasa Pengerjaan<br /><span>Tugas & Skripsi</span>
+          </h1>
+          <p class="hero-desc">
+            Butuh bantuan skripsi, makalah, laporan, atau tugas kuliah? Kami
+            siap bantu dengan hasil berkualitas dan tepat waktu.
+          </p>
+
+          <div class="hero-action-btns">
+            <a
+              href="https://wa.me/6281234567890"
+              target="_blank"
+              class="btn btn-primary"
+            >
+              <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp
+            </a>
+            <a href="#harga" class="btn btn-outline">Lihat Harga</a>
+          </div>
+
+          <div class="hero-badges">
+            <div class="badge-item">
+              <i class="fa-solid fa-circle-check"></i> Revisi Gratis
+            </div>
+            <div class="badge-item">
+              <i class="fa-solid fa-circle-check"></i> Anti Plagiat
+            </div>
+            <div class="badge-item">
+              <i class="fa-solid fa-circle-check"></i> Rahasia Terjamin
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-card">
+            <div class="hero-card-icon">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="hero-card-stat">300+</div>
+            <div class="hero-card-label">Tugas Selesai</div>
+            <div class="avatar-group">
+              <div class="avatar-item avatar-1">😊</div>
+              <div class="avatar-item avatar-2">🎓</div>
+              <div class="avatar-item avatar-3">📚</div>
+              <div class="avatar-item avatar-4">💻</div>
+              <div class="avatar-item avatar-plus">+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="layanan">
+      <div class="container">
+        <span class="section-tagline">Layanan Kami</span>
+        <h2 class="section-title">Apa yang Bisa Kami <span>Kerjakan?</span></h2>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <h3>Skripsi & Tesis</h3>
+            <p>Bab 1–5, proposal, analisis data, dan revisi hingga selesai.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <h3>Makalah & Esai</h3>
+            <p>Penulisan makalah ilmiah dengan referensi terpercaya.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fa-solid fa-chart-simple"></i>
+            </div>
+            <h3>Laporan & Praktikum</h3>
+            <p>Laporan kerja praktek, PKL, dan tugas praktikum.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+            <h3>Tugas Pemrograman</h3>
+            <p>Website, aplikasi, database, dan project coding lainnya.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-display"></i></div>
+            <h3>PPT & Presentasi</h3>
+            <p>Desain slide profesional dan menarik.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fa-solid fa-calculator"></i>
+            </div>
+            <h3>Jurnal & Artikel</h3>
+            <p>Review, Jasa Tulis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="keunggulan">
+      <div class="container">
+        <span class="section-tagline">Kenapa Kami?</span>
+        <h2 class="section-title">Keunggulan <span>Layanan</span></h2>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="feature-info">
+              <h3>Anti Plagiat</h3>
+              <p>Semua pekerjaan dicek plagiarisme dengan Turnitin.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="feature-info">
+              <h3>Tepat Waktu</h3>
+              <p>
+                Deadline ketat? Kami terbiasa kerja cepat tanpa mengurangi
+                kualitas.
+              </p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+            <div class="feature-info">
+              <h3>Kerahasiaan 100%</h3>
+              <p>Data dan identitas kamu dijamin aman dan rahasia.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-rotate"></i></div>
+            <div class="feature-info">
+              <h3>Revisi Gratis</h3>
+              <p>Revisi unlimited hingga kamu puas dengan hasilnya.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="harga">
+      <div class="container">
+        <span class="section-tagline">Harga</span>
+        <h2 class="section-title">Pilih Sesuai <span>Kebutuhanmu</span></h2>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3>Makalah</h3>
+            <div class="price">Rp50K</div>
+            <ul class="pricing-features">
+              <li><i class="fa-solid fa-check"></i> 5-15 halaman</li>
+              <li><i class="fa-solid fa-check"></i> Referensi lengkap</li>
+              <li><i class="fa-solid fa-check"></i> Format APA/MLA</li>
+            </ul>
+            <a
+              href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20order%20Paket%20Makalah"
+              target="_blank"
+              class="btn btn-outline"
+              >Pilih</a
+            >
+          </div>
+
+          <div class="pricing-card popular">
+            <div class="popular-badge">Populer</div>
+            <h3>Skripsi Full</h3>
+            <div class="price">Rp2500K</div>
+            <ul class="pricing-features">
+              <li><i class="fa-solid fa-check"></i> Bab 1 - Bab 5</li>
+              <li><i class="fa-solid fa-check"></i> Analisis data</li>
+              <li><i class="fa-solid fa-check"></i> Revisi unlimited</li>
+            </ul>
+            <a
+              href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20order%20Paket%20Skripsi"
+              target="_blank"
+              class="btn btn-primary"
+              >Pilih</a
+            >
+          </div>
+
+          <div class="pricing-card">
+            <h3>Olah Data</h3>
+            <div class="price">Rp300K</div>
+            <ul class="pricing-features">
+              <li><i class="fa-solid fa-check"></i> SPSS</li>
+              <li><i class="fa-solid fa-check"></i> SmartPLS</li>
+              <li><i class="fa-solid fa-check"></i> JAMOVI</li>
+              <li><i class="fa-solid fa-check"></i> KUALITATIF</li>
+            </ul>
+            <a
+              href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20order%20Paket%20Coding"
+              target="_blank"
+              class="btn btn-outline"
+              >Pilih</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <span class="section-tagline">FAQ</span>
+        <h2 class="section-title">Pertanyaan <span>Umum</span></h2>
+
+        <div class="faq-max-width">
+          <div class="accordion-item">
+            <button class="accordion-header">
+              Apakah hasilnya dijamin bebas plagiat?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <p>
+                Ya, tentu saja. Setiap tugas yang kami kerjakan dibuat dari nol
+                (bukan copy-paste) dan melewati pengecekan Turnitin secara
+                ketat.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              Berapa lama waktu pengerjaan?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <p>
+                Waktu pengerjaan bervariasi. Makalah biasanya memakan waktu 1-3
+                hari, sedangkan skripsi atau tugas coding berkisar antara 3-7
+                hari tergantung kompleksitasnya.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              Bagaimana cara order?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <p>
+                Cukup klik tombol "Order via WhatsApp", lalu kirimkan instruksi
+                detail tugas Anda ke admin kami untuk dihitung biayanya.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              Apakah bisa revisi?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <p>
+                Bisa! Kami menyediakan layanan jaminan garansi revisi gratis
+                sesuai dengan ketentuan paket layanan yang Anda ambil.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const accordionHeaders = document.querySelectorAll(".accordion-header");
+
+      accordionHeaders.forEach((header) => {
+        header.addEventListener("click", function () {
+          const item = this.parentElement;
+          const content = this.nextElementSibling;
+
+          if (item.classList.contains("active")) {
+            item.classList.remove("active");
+            content.style.maxHeight = "0";
+          } else {
+            document
+              .querySelectorAll(".accordion-item")
+              .forEach((otherItem) => {
+                otherItem.classList.remove("active");
+                otherItem.querySelector(".accordion-content").style.maxHeight =
+                  "0";
+              });
+
+            item.classList.add("active");
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
